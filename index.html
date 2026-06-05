@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hubby's Evening Sanctuary</title>
+    <!-- Aesthetic Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Nunito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Warm Pastel Sunset Gradient */
+            --grad-pink: #ffd1ff;
+            --grad-purple: #d1d1ff;
+            
+            --sidebar-white: rgba(255, 255, 255, 0.75);
+            --text-slate: #4a3e3e;
+            --text-muted: #8c7d7d;
+            --primary-pink: #ff9ebb;
+            --active-pink-bg: rgba(255, 240, 243, 0.9);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, var(--grad-pink) 0%, var(--grad-purple) 100%) !important;
+            background-attachment: fixed;
+            background-size: cover;
+            color: var(--text-slate);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .dashboard-container {
+            display: flex;
+            width: 100%;
+            max-width: 950px;
+            height: 700px; /* Increased height to fit larger photos and text comfortably */
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(16px); 
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(140, 110, 130, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            overflow: hidden;
+        }
+
+        .sidebar {
+            width: 280px;
+            background-color: var(--sidebar-white);
+            border-right: 1px solid rgba(255, 255, 255, 0.4);
+            display: flex;
+            flex-direction: column;
+            padding: 30px 20px;
+            justify-content: space-between;
+        }
+
+        .nav-header h2 {
+            font-family: 'Comfortaa', cursive;
+            font-size: 1.3rem;
+            color: #e56b8f;
+            margin-bottom: 6px;
+        }
+
+        .nav-header p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .nav-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: -40px;
+        }
+
+        .tab-btn {
+            font-family: 'Comfortaa', cursive;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-align: left;
+            padding: 14px 18px;
+            background: none;
+            border: none;
+            color: var(--text-slate);
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .tab-btn:hover {
+            background-color: rgba(255, 158, 187, 0.15);
+            color: var(--primary-pink);
+            padding-left: 22px;
+        }
+
+        .tab-btn.active {
+            background-color: var(--active-pink-bg);
+            color: #e56b8f;
+            padding-left: 22px;
+            box-shadow: 0 4px 10px rgba(229, 107, 143, 0.1);
+        }
+
+        .sidebar footer p {
+            font-size: 0.8rem;
+            color: #cca3aa;
+            text-align: center;
+        }
+
+        .content-window {
+            flex: 1;
+            background-color: rgba(255, 253, 253, 0.4);
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* BIGGER IMAGE WRAPPER FIX */
+        .image-wrapper {
+            width: 100%;
+            height: auto; 
+            max-height: 400px; /* Increased from 240px to let the photo shine */
+            border-radius: 18px;
+            overflow: hidden;
+            margin-bottom: 25px;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.2); /* Soft filler for non-matching photo ratios */
+        }
+
+        .display-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* Shows the WHOLE photo without cropping any edges */
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .pink-badge { background: #ffe3eb; color: #d6456f; }
+        .purple-badge { background: #f1e3ff; color: #8445d6; }
+        .blue-badge { background: #e3f2ff; color: #458bd6; }
+        .yellow-badge { background: #fff9e3; color: #d69845; }
+
+        .text-wrapper h3 {
+            font-family: 'Comfortaa', cursive;
+            font-size: 1.6rem;
+            color: #3b3132;
+            margin-bottom: 15px;
+        }
+
+        .text-wrapper p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #5c4e50;
+            margin-bottom: 15px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 10px; align-items: flex-start; }
+            .dashboard-container { flex-direction: column; height: auto; }
+            .sidebar { width: 100%; border-right: none; border-bottom: 1px solid rgba(255, 255, 255, 0.3); padding: 20px; }
+            .nav-buttons { margin-top: 15px; flex-direction: row; overflow-x: auto; padding-bottom: 10px; }
+            .tab-btn { padding: 10px 16px; font-size: 0.85rem; }
+            .content-window { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        
+        <nav class="sidebar">
+            <div class="nav-header">
+                <h2>The Wifey Space 🌸</h2>
+                <p>Halloowwww, Loveeee! ✨</p>
+            </div>
+            <div class="nav-buttons">
+                <button class="tab-btn active" onclick="openTab(event, 'beautiful')">✨ Her Aesthetics</button>
+                <button class="tab-btn" onclick="openTab(event, 'love')">🌷 My Devotion</button>
+                <button class="tab-btn" onclick="openTab(event, 'future')">🏡 Our Horizon</button>
+                <button class="tab-btn" onclick="openTab(event, 'orders')">🌙 Night Rest</button>
+            </div>
+            <footer>
+                <p>Handcrafted by Hubby 💕</p>
+            </footer>
+        </nav>
+
+        <main class="content-window">
+            
+            <div id="beautiful" class="tab-content active">
+                <div class="image-wrapper">
+                    <img src="pic2.jfif" alt="Beautiful Wifey" class="display-img">
+                </div>
+                <div class="text-wrapper">
+                    <span class="badge pink-badge">Midnight Musings</span>
+                    <h3>10/10 Aesthetic Validation</h3>
+                    <p>Halloowwww, Loveeee! Hehe, I didn't get to write you earlier at dawn because I slept a bit early last night after I heard we were gonna meet, but considering it's cancelled and it's already evening, this is officially your end-of-the-day reminder. Let me start tonight by reminding you that you are the most beautiful, gorgeous, and absolutely breathtaking woman in the entire universe. Even after a long, busy day of slaying and working hard, you are a literal 10/10 and my perfect model. Being your hubby is my absolute favorite part of every single day, hehe!</p>
+                </div>
+            </div>
+
+            <div id="love" class="tab-content">
+                <div class="image-wrapper">
+                    <img src="Pic.jpg" alt="Field of Tulips" class="display-img">
+                </div>
+                <div class="text-wrapper">
+                    <span class="badge purple-badge">Infinite Symphony</span>
+                    <h3>Exceeding a Trillion Tulips</h3>
+                    <p>The world can get so incredibly loud and chaotic, but your voice and your laughter are my absolute favorite melody—a beautiful symphony that brings instant, total peace straight to my heart. Looking at this gorgeous field, even if a trillion tulips—your absolute favorite flowers—were to suddenly bloom across the earth tonight, my love for you would still completely exceed them all.</p>
+                    <p>I cherish our quiet moments where we’re alone together in private, being all lovey-dovey in our own little world. I love being your hubby, love, and I promise you with everything I have that I will be your current and your very last, all the way until the end of time. Your hubby is so inlove with you!</p>
+                </div>
+            </div>
+
+            <div id="future" class="tab-content">
+                <div class="image-wrapper">
+                    <img src="pic3.jfif" alt="Our Future Blueprints" class="display-img">
+                </div>
+                <div class="text-wrapper">
+                    <span class="badge blue-badge">The Cozy Blueprint</span>
+                    <h3>Our Future Under One Roof</h3>
+                    <p>As the sun sets and the day winds down, my mind always wanders back to the beautiful life we are building together. I am constantly dreaming about our future, our cozy house in the middle of a windy field, and the wonderful family with mini-versions of us running around. You are my ultimate home, my goldilocks zone, and my top priority forever. No matter how exhausting or busy life gets, knowing I have you makes every single second entirely worth it. You will FOREVER be my wife!</p>
+                </div>
+            </div>
+
+            <div id="orders" class="tab-content">
+                <div class="image-wrapper">
+                    <img src="pic4.jfif" alt="Night Rest" class="display-img">
+                </div>
+                <div class="text-wrapper">
+                    <span class="badge yellow-badge">Night Rest</span>
+                    <h3>Hubby's Sweet Dreams Directive</h3>
+                    <p>Now that the day is officially wrapping up, it's time for my queen to fully relax. If you haven't eaten a delicious dinner yet, please make sure to eat well! Put away any stress from anything that stresses you, let your mind rest, and just wind down completely. Your hubby is right here, completely safe, and loving you more than words can ever express. Rest up, sleep like a literal angel tonight, and remember I'm always your biggest cheerleader. I Love you so so much, my loveee! Mwahhh mwahhh! Hehe!</p>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        function openTab(evt, tabId) {
+            const tabContents = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove("active");
+            }
+
+            const tabBtns = document.getElementsByClassName("tab-btn");
+            for (let i = 0; i < tabBtns.length; i++) {
+                tabBtns[i].classList.remove("active");
+            }
+
+            document.getElementById(tabId).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+    </script>
+</body>
+</html>
